@@ -33,6 +33,24 @@
     <meta property="og:description" content="{{ $desc }}">
     <meta property="og:image" content="{{ asset('img/logo.png') }}">
     <meta property="og:locale" content="{{ $en ? 'en_MY' : 'ms_MY' }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="{{ $mc['nama'] }}">
+    @if (filled($mc['google_site_verification'] ?? null))
+    <meta name="google-site-verification" content="{{ $mc['google_site_verification'] }}">
+    @endif
+    @if (filled($mc['bing_site_verification'] ?? null))
+    <meta name="msvalidate.01" content="{{ $mc['bing_site_verification'] }}">
+    @endif
+    @if (filled($mc['ga4_id'] ?? null))
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($mc['ga4_id']) }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', @json($mc['ga4_id']));
+    </script>
+    @endif
     <meta name="theme-color" content="#C5162E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

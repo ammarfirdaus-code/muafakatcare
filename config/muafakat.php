@@ -37,6 +37,14 @@ return [
     'alamat' => env('MC_ALAMAT', 'JBB 29, Kampung Jeram Masjid, 84000 Muar, Johor'),
     'whatsapp' => env('MC_WHATSAPP', '601112240882'),   // format 60XXXXXXXXX
     'emel' => env('MC_EMEL', 'muafakatbakri@gmail.com'),
+
+    // Pemantauan carian. Kosong = tiada tag dipaparkan.
+    // GA4: Measurement ID (G-XXXXXXXXXX) dari analytics.google.com.
+    // Search Console / Bing: hanya nilai content="..." dari tag meta pengesahan
+    // (tidak perlu jika domain disahkan melalui rekod DNS).
+    'ga4_id' => env('MC_GA4_ID'),
+    'google_site_verification' => env('MC_GOOGLE_SITE_VERIFICATION'),
+    'bing_site_verification' => env('MC_BING_SITE_VERIFICATION'),
     // Akaun rasmi (boleh ditindih melalui .env; nilai kosong = sembunyi).
     'sosial' => array_filter([
         'Facebook' => env('MC_FACEBOOK', 'https://www.facebook.com/muafakatcare'),

@@ -155,4 +155,36 @@ class HalamanTest extends TestCase
         $this->post('/mohon-bantuan', ['laman_web' => 'spam', 'nama' => 'A'])->assertStatus(422);
         $this->assertSame(0, PermohonanBantuan::count());
     }
+
+    public function test_data_berstruktur_faq_ialah_json_bukan_kod_blade(): void
+    {
+        foreach (['/soalan-lazim', '/program/foodbank'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('"@type":"FAQPage"', $html, $url);
+            $this->assertStringNotContainsString('$__contextArgs', $html, $url);
+
+            preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+            foreach ($m[1] as $json) {
+                $data = json_decode($json, true);
+                $this->assertIsArray($data, $url);
+                $this->assertSame('https://schema.org', $data['@context'], $url);
+            }
+        }
+    }
+
+    public function test_tag_pemantauan_hanya_dipapar_bila_diisi(): void
+    {
+        $this->get('/')->assertDontSee('googletagmanager', false)->assertDontSee('google-site-verification', false);
+
+        config([
+            'muafakat.ga4_id' => 'G-TEST12345',
+            'muafakat.google_site_verification' => 'abc123',
+            'muafakat.bing_site_verification' => 'bing456',
+        ]);
+
+        $this->get('/')
+            ->assertSee('googletagmanager.com/gtag/js?id=G-TEST12345', false)
+            ->assertSee('<meta name="google-site-verification" content="abc123">', false)
+            ->assertSee('<meta name="msvalidate.01" content="bing456">', false);
+    }
 }
