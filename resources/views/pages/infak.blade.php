@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Cara Infak', 'description' => 'Semua saluran infak rasmi Muafakat Care: BCL (FPX, kad, e-wallet), pindahan bank dan QR DuitNow.'])
+@extends('layouts.app', ['title' => 'Cara Derma, Sedekah & Infak Online', 'description' => 'Derma dan sedekah online kepada Muafakat Care melalui FPX, kad, e-wallet, pindahan bank atau QR DuitNow. Mula RM1.'])
 @section('content')
 @php $b = config('muafakat.bank'); @endphp
 @include('components.page-head', ['eyebrow' => 'Infak', 'h1' => 'Cara Infak', 'lead' => 'Pilih saluran yang paling mudah untuk anda. Semua saluran di bawah adalah rasmi.'])

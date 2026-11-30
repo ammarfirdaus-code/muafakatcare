@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.app', ['fullTitle' => 'Muafakat Care: Derma & Sedekah untuk Keluarga di Muar', 'description' => 'NGO kebajikan berdaftar di Bakri, Muar, Johor. Salurkan derma dan sedekah untuk foodbank, katil hospital dan bantuan kecemasan.'])
 @section('content')
 @php
     $mc = config('muafakat');

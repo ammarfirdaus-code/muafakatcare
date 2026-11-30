@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => $program->nama, 'description' => $program->tldr])
+@extends('layouts.app', ['title' => config("muafakat.seo_program.{$program->slug}.tajuk", $program->nama), 'description' => config("muafakat.seo_program.{$program->slug}.deskripsi", $program->tldr)])
 @if (!empty($program->faq))
 @push('schema')
 <script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => collect($program->faq)->map(fn ($f) => ['@type' => 'Question', 'name' => __($f['s']), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __($f['j'])]])->all()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

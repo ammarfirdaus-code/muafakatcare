@@ -1,5 +1,12 @@
 # Release Notes
 
+## Muafakat Care: SEO derma & sedekah (2026-11-30)
+
+* Title dan meta description baharu untuk `/`, `/infak` dan `/program/foodbank` (kata kunci "derma" dan "sedekah"); description baharu untuk `/program/sedekah-subuh`, `/program/wakaf-katil` dan `/program/bantuan` (title kekal).
+* Meta SEO halaman program di `config/muafakat.php` (`seo_program`); lead halaman program kekal guna `tldr`. Layout terima `fullTitle` untuk tajuk tanpa akhiran " | Muafakat Care".
+* 3 soalan lazim baharu (infak/sedekah/derma, ejaan infak/infaq, sedekah bertujuan) melalui `KandunganAwalSeeder` dan migrasi data `2026_11_30_000001_soalan_lazim_derma_sedekah` (untuk pangkalan data produksi).
+* Terjemahan Inggeris di `lang/en.json` dan ujian `test_meta_seo_derma_sedekah`.
+
 ## [Unreleased](https://github.com/laravel/laravel/compare/v13.10.1...13.x)
 
 ## [v13.10.1](https://github.com/laravel/laravel/compare/v13.10.0...v13.10.1) - 2026-08-25

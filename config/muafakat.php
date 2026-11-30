@@ -57,5 +57,22 @@ return [
         'no_akaun' => '5510 4353 5257',
         'pemegang' => 'Pertubuhan Kebajikan Muafakat Bakri',
     ],
+    // Meta SEO halaman program (title tanpa akhiran " | Muafakat Care", description ≤ 155 aksara).
+    // Tiada 'tajuk' = guna nama program; tiada 'deskripsi' = guna tldr. Sumber: draf SEO derma & sedekah, 30 Nov 2026.
+    'seo_program' => [
+        'foodbank' => [
+            'tajuk' => 'Derma Bantuan Makanan Bulanan',
+            'deskripsi' => 'Sumbang pek makanan asas RM50 untuk keluarga memerlukan di Bakri dan Muar setiap bulan. Derma terus melalui BCL atau DuitNow.',
+        ],
+        'sedekah-subuh' => [
+            'deskripsi' => 'Sedekah Subuh dan Infak Jumaat serendah RM1. Sedekah harian anda dikumpul untuk program kebajikan Muafakat Care di Muar.',
+        ],
+        'wakaf-katil' => [
+            'deskripsi' => 'Derma atau wakaf katil hospital untuk pesakit terlantar di rumah. Dipinjamkan tanpa caj, dipulangkan untuk pesakit seterusnya.',
+        ],
+        'bantuan' => [
+            'deskripsi' => 'Derma kecemasan untuk keluarga terjejas musibah, sakit atau banjir di Bakri dan Muar. Setiap sumbangan disalurkan terus.',
+        ],
+    ],
     'pautan_infak_utama' => 'https://pertubuhankebajikanmuafakatbakri.bcl.my/form/infak-foodbank',
 ];

@@ -123,5 +123,8 @@ class KandunganAwalSeeder extends Seeder
         SoalanLazim::updateOrCreate(['soalan' => 'Bagaimana saya tahu infak saya sampai?'], ['jawapan' => 'Setiap agihan direkod dan dilaporkan di Papan Impak, lengkap dengan tarikh, bilangan penerima dan kos.', 'susunan' => 4]);
         SoalanLazim::updateOrCreate(['soalan' => 'Akaun mana yang sah untuk infak?'], ['jawapan' => 'Hanya pautan BCL rasmi dan akaun Maybank Islamic atas nama Pertubuhan Kebajikan Muafakat Bakri. Kami tidak pernah meminta infak ke akaun peribadi.', 'susunan' => 5]);
         SoalanLazim::updateOrCreate(['soalan' => 'Bagaimana nak mohon bantuan?'], ['jawapan' => 'Isi borang di halaman Mohon Bantuan atau hubungi kami melalui WhatsApp. Pasukan kami akan menyemak permohonan anda.', 'susunan' => 6]);
+        SoalanLazim::updateOrCreate(['soalan' => 'Apa maksud infak, dan apa beza dengan sedekah dan derma?'], ['jawapan' => 'Infak bermaksud membelanjakan harta di jalan Allah, sama ada wajib (seperti zakat) atau sunat. Sedekah ialah pemberian sunat kepada yang memerlukan, dan boleh juga dalam bentuk bukan wang. Derma ialah istilah umum untuk sumbangan. Di Muafakat Care, ketiga-tiganya disalurkan ke program kebajikan yang sama.', 'susunan' => 7]);
+        SoalanLazim::updateOrCreate(['soalan' => 'Infak atau infaq, mana ejaan yang betul?'], ['jawapan' => 'Kedua-duanya digunakan. Kamus Dewan mengeja "infak". "Infaq" ialah transliterasi daripada bahasa Arab.', 'susunan' => 8]);
+        SoalanLazim::updateOrCreate(['soalan' => 'Boleh saya bersedekah untuk tujuan tertentu sahaja?'], ['jawapan' => 'Boleh. Tulis nama program dalam rujukan pindahan (contoh "Katil", "Beras", "Foodbank"). Sumbangan tanpa rujukan disalurkan ke dana kebajikan umum.', 'susunan' => 9]);
     }
 }

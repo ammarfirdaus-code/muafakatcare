@@ -1,7 +1,8 @@
 @php
     $mc = config('muafakat');
     $en = app()->getLocale() === 'en';
-    $tajukPenuh = isset($title) ? __($title)." | {$mc['nama']}" : "{$mc['nama']} | {$mc['tagline']}";
+    // fullTitle: tajuk lengkap tanpa akhiran " | Muafakat Care" (cth. laman utama).
+    $tajukPenuh = isset($fullTitle) ? __($fullTitle) : (isset($title) ? __($title)." | {$mc['nama']}" : "{$mc['nama']} | {$mc['tagline']}");
     $desc = __($description ?? $mc['pengenalan']);
     $laluan = request()->route();
     $asas = preg_replace('/^en\./', '', $laluan?->getName() ?? '') ?: 'utama';

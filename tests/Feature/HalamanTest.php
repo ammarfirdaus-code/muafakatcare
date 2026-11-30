@@ -41,6 +41,29 @@ class HalamanTest extends TestCase
         $this->get('/en/tentang')->assertSee('since 2020')->assertSee('Chairman');
     }
 
+    public function test_meta_seo_derma_sedekah(): void
+    {
+        $this->get('/')->assertSee('<title>Muafakat Care: Derma &amp; Sedekah untuk Keluarga di Muar</title>', false)
+            ->assertSee('Salurkan derma dan sedekah untuk foodbank');
+        $this->get('/infak')->assertSee('<title>Cara Derma, Sedekah &amp; Infak Online | Muafakat Care</title>', false)
+            ->assertSee('Derma dan sedekah online kepada Muafakat Care');
+        $this->get('/program/foodbank')->assertSee('<title>Derma Bantuan Makanan Bulanan | Muafakat Care</title>', false)
+            ->assertSee('Sumbang pek makanan asas RM50')
+            ->assertSee('Foodbank Bulanan Muafakat Care mengagihkan'); // lead halaman kekal tldr
+        $this->get('/program/sedekah-subuh')->assertSee('<title>Sedekah Subuh &amp; Infak Jumaat | Muafakat Care</title>', false);
+        $this->get('/program/wakaf-katil')->assertSee('<title>Wakaf Katil Hospital | Muafakat Care</title>', false);
+        $this->get('/program/bantuan')->assertSee('<title>Bantuan Ziarah &amp; Kecemasan | Muafakat Care</title>', false);
+        $this->get('/en/infak')->assertSee('<title>How to Donate &amp; Give Online | Muafakat Care</title>', false);
+
+        foreach (config('muafakat.seo_program') as $seo) {
+            $this->assertLessThanOrEqual(155, mb_strlen($seo['deskripsi']));
+        }
+
+        $this->get('/soalan-lazim')->assertSee('Infak atau infaq, mana ejaan yang betul?')
+            ->assertSee('Boleh saya bersedekah untuk tujuan tertentu sahaja?');
+        $this->get('/en/soalan-lazim')->assertSee('Infak or infaq, which spelling is correct?');
+    }
+
     public function test_borang_inggeris_kekal_dalam_bahasa_inggeris(): void
     {
         $this->post('/en/mohon-bantuan', [
