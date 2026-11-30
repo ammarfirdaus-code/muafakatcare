@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => $program->nama, 'description' => $program->tldr])
 @if (!empty($program->faq))
 @push('schema')
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => collect($program->faq)->map(fn ($f) => ['@type' => 'Question', 'name' => __($f['s']), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __($f['j'])]])->all()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => collect($program->faq)->map(fn ($f) => ['@type' => 'Question', 'name' => __($f['s']), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => __($f['j'])]])->all()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endpush
 @endif
 @section('content')
