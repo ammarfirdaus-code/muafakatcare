@@ -37,6 +37,10 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="{{ $mc['nama'] }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $tajukPenuh }}">
+    <meta name="twitter:description" content="{{ $desc }}">
+    <meta name="twitter:image" content="{{ asset('img/logo.png') }}">
     @if (filled($mc['google_site_verification'] ?? null))
     <meta name="google-site-verification" content="{{ $mc['google_site_verification'] }}">
     @endif
