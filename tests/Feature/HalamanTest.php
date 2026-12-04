@@ -64,6 +64,16 @@ class HalamanTest extends TestCase
         $this->get('/en/soalan-lazim')->assertSee('Infak or infaq, which spelling is correct?');
     }
 
+    public function test_kad_twitter_dipapar(): void
+    {
+        $this->get('/')->assertSee('<meta name="twitter:card" content="summary">', false)
+            ->assertSee('<meta name="twitter:title" content="Muafakat Care: Derma &amp; Sedekah untuk Keluarga di Muar">', false)
+            ->assertSee('name="twitter:image"', false);
+        $this->get('/en/infak')->assertSee('<meta name="twitter:card" content="summary">', false);
+        $this->get('/infak/foodbank')->assertOk()->assertSee('name="twitter:card"', false)
+            ->assertSee('name="twitter:image"', false);
+    }
+
     public function test_borang_inggeris_kekal_dalam_bahasa_inggeris(): void
     {
         $this->post('/en/mohon-bantuan', [
