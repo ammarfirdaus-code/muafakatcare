@@ -2,6 +2,7 @@
 
 // eBook percuma (PDF di public/ebook, kulit di public/img/ebook). Dijana oleh alatan/ebook.
 return [
+    ['slug' => 'panduan-amalan-bulan-rejab', 'tajuk' => 'Panduan Amalan Bulan Rejab', 'sub' => '6 amalan, doa dan jadual 30 hari menuju Ramadan', 'hal' => 12],
     ['slug' => '30-hadis-tentang-memberi', 'tajuk' => '30 Hadis Tentang Memberi', 'sub' => 'Satu hadis sehari untuk hati yang suka bersedekah', 'hal' => 34],
     ['slug' => 'sedekah-subuh-30-hari', 'tajuk' => 'Sedekah Subuh 30 Hari', 'sub' => 'Jurnal ringkas untuk memulakan pagi dengan memberi', 'hal' => 10],
     ['slug' => '20-ayat-infak-dalam-al-quran', 'tajuk' => '20 Ayat Infak dalam Al-Quran', 'sub' => 'Tadabbur ringkas untuk si pemberi', 'hal' => 24],

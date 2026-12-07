@@ -82,9 +82,9 @@ class HalamanTest extends TestCase
         ])->assertRedirect('/en/terima-kasih');
     }
 
-    public function test_halaman_ebook_papar_sepuluh_ebook_dan_fail_wujud(): void
+    public function test_halaman_ebook_papar_semua_ebook_dan_fail_wujud(): void
     {
-        $this->assertCount(10, config('ebook'));
+        $this->assertCount(11, config('ebook'));
         $r = $this->get('/ebook-percuma')->assertOk();
         foreach (config('ebook') as $e) {
             $r->assertSee($e['tajuk']);
