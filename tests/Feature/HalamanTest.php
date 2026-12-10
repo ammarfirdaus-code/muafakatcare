@@ -94,6 +94,24 @@ class HalamanTest extends TestCase
         $this->get('/en/ebook-percuma')->assertOk()->assertSee('Download eBook');
     }
 
+    public function test_pembaca_selak_ebook_papar_semua_halaman(): void
+    {
+        foreach (config('ebook') as $e) {
+            $dir = public_path('img/ebook/halaman/'.$e['slug']);
+            $this->assertCount($e['hal'], glob($dir.'/*.webp'), $e['slug']);
+            $this->assertFileExists($dir.'/'.$e['hal'].'.webp');
+        }
+        $e = config('ebook')[0];
+        $this->get('/ebook-percuma')->assertSee('/ebook-percuma/'.$e['slug'])->assertSee('Baca Sekarang');
+        $this->get('/ebook-percuma/'.$e['slug'])->assertOk()
+            ->assertSee($e['tajuk'])
+            ->assertSee('img/ebook/halaman/'.$e['slug'].'/'.$e['hal'].'.webp')
+            ->assertSee('ebook/'.$e['slug'].'.pdf')
+            ->assertSee('js/page-flip.js');
+        $this->get('/en/ebook-percuma/'.$e['slug'])->assertOk()->assertSee('All eBooks')->assertSee('Next page');
+        $this->get('/ebook-percuma/tiada-ebook-ini')->assertNotFound();
+    }
+
     public function test_halaman_infak_kempen_papar_landing_bcl_di_domain_sendiri(): void
     {
         // Landing disalin daripada BCL (salinan dalam resources/landing semasa ujian).

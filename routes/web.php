@@ -17,6 +17,7 @@ $halaman = function () {
 
     Route::view('/tentang', 'pages.tentang')->name('tentang');
     Route::view('/ebook-percuma', 'pages.ebook')->name('ebook');
+    Route::get('/ebook-percuma/{slug}', [HalamanController::class, 'ebookBaca'])->where('slug', '[a-z0-9-]+')->name('ebook.baca');
     Route::view('/laporan', 'pages.laporan')->name('laporan');
     Route::view('/hubungi', 'pages.hubungi')->name('hubungi');
     Route::view('/privasi', 'pages.privasi')->name('privasi');
