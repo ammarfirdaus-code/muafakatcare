@@ -67,9 +67,19 @@ class HalamanController extends Controller
         return view('pages.soalan-lazim', ['soalan' => SoalanLazim::orderBy('susunan')->get()]);
     }
 
+    // Pembaca selak: halaman eBook sebagai imej di public/img/ebook/halaman/<slug> (dijana alatan/ebook/halaman.py).
+    public function ebookBaca(string $slug)
+    {
+        $ebook = collect(config('ebook'))->firstWhere('slug', $slug);
+        abort_if(! $ebook, 404);
+
+        return view('pages.ebook-baca', ['e' => $ebook]);
+    }
+
     public function sitemap(): Response
     {
         $urls = collect(['/', '/infak', '/impak', '/tentang', '/soalan-lazim', '/laporan', '/mohon-bantuan', '/sukarelawan', '/hubungi', '/ebook-percuma'])
+            ->merge(collect(config('ebook'))->map(fn ($e) => "/ebook-percuma/{$e['slug']}"))
             ->merge(Program::pluck('slug')->map(fn ($s) => "/program/$s"))
             ->merge(LaporanImpak::terbit()->pluck('bulan')->unique()->map(fn ($b) => "/impak/$b"));
         $urls = $urls->merge($urls->map(fn ($u) => rtrim('/en'.$u, '/')));
