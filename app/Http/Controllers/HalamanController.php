@@ -7,6 +7,7 @@ use App\Models\Kempen;
 use App\Models\LaporanImpak;
 use App\Models\Program;
 use App\Models\SoalanLazim;
+use App\Support\KemajuanBcl;
 use App\Support\LandingBcl;
 use Illuminate\Http\Response;
 
@@ -14,8 +15,11 @@ class HalamanController extends Controller
 {
     public function utama()
     {
+        $kempens = Kempen::aktif()->with('program')->get();
+        KemajuanBcl::isi($kempens);
+
         return view('pages.utama', [
-            'kempens' => Kempen::aktif()->with('program')->get(),
+            'kempens' => $kempens,
             'programs' => Program::orderBy('susunan')->get(),
             'kaunter' => KaunterImpak::orderBy('susunan')->get(),
             'laporan' => LaporanImpak::terbit()->with('program')->take(7)->get(),
@@ -24,9 +28,12 @@ class HalamanController extends Controller
 
     public function program(Program $program)
     {
+        $kempen = $program->kempens()->where('aktif', true)->orderBy('susunan')->first();
+        KemajuanBcl::isi($kempen);
+
         return view('program.show', [
             'program' => $program,
-            'kempen' => $program->kempens()->where('aktif', true)->orderBy('susunan')->first(),
+            'kempen' => $kempen,
             'laporan' => $program->laporan()->terbit()->take(3)->get(),
         ]);
     }
@@ -46,7 +53,10 @@ class HalamanController extends Controller
 
     public function infak()
     {
-        return view('pages.infak', ['kempens' => Kempen::aktif()->get()]);
+        $kempens = Kempen::aktif()->get();
+        KemajuanBcl::isi($kempens);
+
+        return view('pages.infak', ['kempens' => $kempens]);
     }
 
     public function infakKempen(string $slug)
@@ -58,6 +68,8 @@ class HalamanController extends Controller
         if ($landing = LandingBcl::untuk($kempen)) {
             return view('pages.landing', ['kempen' => $kempen, 'landing' => $landing]);
         }
+
+        KemajuanBcl::isi($kempen);
 
         return view('pages.infak-kempen', ['kempen' => $kempen]);
     }

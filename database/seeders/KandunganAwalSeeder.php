@@ -14,9 +14,22 @@ use Illuminate\Database\Seeder;
  */
 class KandunganAwalSeeder extends Seeder
 {
-    /** Kempen Infak Jumaat: Bantu Penjagaan Puan Seri (dilancar 26 Nov 2026; sasaran RM5,000). */
+    /** Kempen utama: Infak Back To School 2027 (dilancar 3 Dis 2026; 250 murid x RM40 = RM10,000). */
+    public const BACK_TO_SCHOOL = [
+        'aktif' => true, 'label' => 'Kempen utama', 'tajuk' => 'Infak Back To School 2027',
+        'ringkas' => 'RM40 menaja beg sekolah, alat tulis dan bantuan tunai untuk seorang murid dari keluarga asnaf dan B40 di Bakri, Muar. Sekolah buka 4 Januari 2027.',
+        'hero_sorotan' => 'RM40', 'hero_ayat' => 'untuk seorang murid asnaf mula sekolah dengan yakin.',
+        'gambar' => 'img/foto/back-to-school.jpg',  // agihan BTS 2026; wajah penerima dikaburkan (sama seperti di BCL)
+        // Angka sandaran (BCL berjaya setakat 11 Dis 2026, 9:46 pagi: 19 transaksi, 36 lot). Di laman,
+        // nilai ini ditindih secara langsung dari stok BCL (lihat config muafakat.kemajuan_bcl).
+        'unit' => 'RM', 'sasaran' => 10000, 'terkumpul' => 1440,
+        'pautan_bcl' => 'https://pertubuhankebajikanmuafakatbakri.bcl.my/form/back-to-school-2027',
+        'susunan' => 0,
+    ];
+
+    /** Kempen Infak Jumaat: Bantu Penjagaan Puan Seri (dilancar 26 Nov 2026; sasaran RM5,000). Ditutup Dis 2026. */
     public const PUAN_SERI = [
-        'aktif' => true, 'label' => 'Infak Jumaat minggu ini', 'tajuk' => 'Bantu Penjagaan Puan Seri',
+        'aktif' => false, 'label' => 'Infak Jumaat minggu ini', 'tajuk' => 'Bantu Penjagaan Puan Seri',
         'ringkas' => 'Puan Seri, pesakit kanser tahap 4 di Taman Bakri Jaya, Muar, kini terlantar dan bergantung pada bantuan pernafasan. Suaminya menjaga seorang diri.',
         'hero_sorotan' => 'RM5,000', 'hero_ayat' => 'untuk ringankan kos penjagaan Puan Seri.',
         'gambar' => 'img/foto/puan-seri.jpg',  // gambar sebenar, dengan izin keluarga; aurat ditutup
@@ -56,6 +69,7 @@ class KandunganAwalSeeder extends Seeder
             'faq' => [], 'susunan' => 3,
         ]);
 
+        Kempen::updateOrCreate(['slug' => 'back-to-school-2027'], self::BACK_TO_SCHOOL + ['program_id' => null]);
         Kempen::updateOrCreate(['slug' => 'bantu-puan-seri'], self::PUAN_SERI + [
             'program_id' => Program::where('slug', 'bantuan')->value('id'),
         ]);

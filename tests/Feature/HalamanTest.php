@@ -98,7 +98,11 @@ class HalamanTest extends TestCase
     {
         // Landing disalin daripada BCL (salinan dalam resources/landing semasa ujian).
         $this->get('/infak/foodbank')->assertOk()->assertSee('embed/form/infak-foodbank', false);
-        $this->get('/infak/bantu-puan-seri')->assertOk()->assertSee('Suaminya jaga sorang-sorang')->assertSee('embed/form/bantu-puan-seri', false);
+        // Back To School 2027 guna pembina blok BCL (tiada salinan landing): borang benam + kemajuan.
+        $this->get('/infak/back-to-school-2027')->assertOk()
+            ->assertSee('data-url="https://pertubuhankebajikanmuafakatbakri.bcl.my/embed/form/back-to-school-2027"', false)
+            ->assertSee('RM1,440 daripada RM10,000');
+        $this->get('/infak/bantu-puan-seri')->assertNotFound();  // kempen ditutup
         $this->get('/en/infak/wakaf-katil')->assertOk();
         $this->get('/infak/tiada-kempen')->assertNotFound();
 
@@ -125,6 +129,12 @@ class HalamanTest extends TestCase
         $this->get('/infak/foodbank')->assertSee('#pop{display:none!important}', false);
     }
 
+    public function test_baca_stok_lot_daripada_halaman_bcl(): void
+    {
+        $this->assertSame(214, \App\Support\KemajuanBcl::stok('{"price":40,"enable_custom_amount":false,"stock":214,"purchase_limit":null}'));
+        $this->assertNull(\App\Support\KemajuanBcl::stok('<html>tiada</html>'));
+    }
+
     public function test_laman_utama_papar_kempen_dan_pautan_bcl(): void
     {
         $this->get('/')
@@ -135,8 +145,10 @@ class HalamanTest extends TestCase
             ->assertSee('wa.me/601112240882', false)
             ->assertSee('84000 Muar')
             ->assertSee('href="'.url('/infak/foodbank').'"', false)
-            ->assertSee('Bantu Penjagaan Puan Seri')
-            ->assertSee('href="'.url('/infak/bantu-puan-seri').'"', false)
+            ->assertSee('Infak Back To School 2027')
+            ->assertSee('href="'.url('/infak/back-to-school-2027').'"', false)
+            ->assertSee('RM1,440 daripada RM10,000')
+            ->assertDontSee('Bantu Penjagaan Puan Seri')
             ->assertSee('PPM-002-10-13032020')
             ->assertSee('Pengguna katil hospital aktif')
             ->assertSee('data-kira="15"', false);

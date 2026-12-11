@@ -5,6 +5,10 @@
 <section class="section"><div class="wrap ik">
     <div class="ik-info">
         @if ($kempen->gambar)<img src="{{ asset($kempen->gambar) }}" alt="{{ __($kempen->tajuk) }}">@endif
+        @if ($kempen->sasaran && $kempen->terkumpul !== null)
+            <div class="progress" style="margin-top:16px"><span style="width: {{ $kempen->peratus() ?? 0 }}%"></span></div>
+            <p class="muted">{{ __(':a daripada :b', ['a' => $kempen->format($kempen->terkumpul), 'b' => $kempen->format($kempen->sasaran)]) }} · {{ $kempen->peratus() }}%</p>
+        @endif
         <ul class="ticks" style="border-top:0;margin-top:0;padding-top:0">
             <li>{{ __('Pertubuhan berdaftar') }} {{ config('muafakat.no_ppm') }}</li>
             <li>{{ __('Infak melalui saluran rasmi pertubuhan sahaja') }}</li>

@@ -26,6 +26,7 @@ return [
     // Titik fokus gambar bila dipotong dalam bingkai (object-position). Lalai: tengah.
     'fokus' => [
         'img/foto/puan-seri.jpg' => '50% 18%',
+        'img/foto/back-to-school.jpg' => '60% 30%',
         'img/foto/katil-pasang.jpg' => '50% 100%',
         'img/foto/hantar-kotak.jpg' => '50% 15%',
         'img/foto/van-bekalan.jpg' => '50% 10%',
@@ -73,6 +74,11 @@ return [
         'bantuan' => [
             'deskripsi' => 'Derma kecemasan untuk keluarga terjejas musibah, sakit atau banjir di Bakri dan Muar. Setiap sumbangan disalurkan terus.',
         ],
+    ],
+    // Kemajuan langsung dari BCL bagi kempen ber-lot: terkumpul = (stok_awal - stok BCL) x harga.
+    // stok_awal mesti sama dengan stok asal produk di BCL (sasaran / harga).
+    'kemajuan_bcl' => [
+        'back-to-school-2027' => ['stok_awal' => 250, 'harga' => 40],
     ],
     'pautan_infak_utama' => 'https://pertubuhankebajikanmuafakatbakri.bcl.my/form/infak-foodbank',
 ];
